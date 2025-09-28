@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coconut Oil Price Calculator (LKR)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220; --bg-2: #101827; --surface: #ffffff; --text: #0b1220;
+      --muted: #5b6476; --brand: #16a34a; --brand-2: #22c55e; --ring: 34 197 94;
+      --border: #e6e8ee; --chip: #f1f8f4; --warn: #fef3c7; --warn-border: #facc15;
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface: #0d1526; --text: #eef2ff; --muted: #a3adbf; --border: #1f2a44;
+        --chip: #112233; --warn: #2a2211; --warn-border: #facc15;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Archivo','Roboto',system-ui; color:var(--text);
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(34,197,94,0.15),transparent 60%),
+                  radial-gradient(900px 500px at -10% 10%, rgba(59,130,246,0.15),transparent 60%),
+                  linear-gradient(180deg,#f8fafc 0%,#f2f5fb 40%,#eef2ff 100%);
+      min-height:100dvh; }
+    @media (prefers-color-scheme: dark){
+      body{background: radial-gradient(1200px 600px at 80% -10%,rgba(34,197,94,0.15),transparent 60%),
+                        radial-gradient(900px 500px at -10% 10%,rgba(59,130,246,0.15),transparent 60%),
+                        linear-gradient(180deg,#0b1220 0%,#0b1220 40%,#0b1220 100%);}
+    }
+    .wrap{max-width:920px;margin:clamp(16px,4vw,48px) auto;padding:0 16px;}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+      box-shadow:0 1px 2px rgba(16,24,40,0.04),0 8px 24px rgba(16,24,40,0.08);overflow:hidden;}
+    .header{display:grid;gap:10px;padding:clamp(20px,3.5vw,28px) clamp(20px,3.5vw,28px) 8px;}
+    .title{font-size:clamp(20px,2.4vw,28px);line-height:1.1;letter-spacing:-0.01em;font-weight:700;}
+    .subtitle{color:var(--muted);font-size:clamp(12px,1.4vw,14px);height:18px;}
+    .controls{display:grid;grid-template-columns:1fr;gap:14px;
+      padding:0 clamp(20px,3.5vw,28px) clamp(18px,3vw,24px);}
+    @media (min-width:720px){.controls{grid-template-columns:2fr 1fr;align-items:end;}}
+    .field{display:grid;gap:8px;}
+    label{font-weight:600;font-size:14px;letter-spacing:0.01em;}
+    .input-row{display:flex;align-items:center;gap:10px;}
+    input[type="number"]{appearance:textfield;width:100%;font:inherit;padding:12px 14px;border-radius:12px;
+      border:1px solid var(--border);background:white;color:var(--text);outline:none;
+      transition:box-shadow .15s ease,border-color .15s ease;}
+    @media (prefers-color-scheme:dark){input[type="number"]{background:#0b1220;}}
+    input[type="number"]:focus{border-color:rgba(var(--ring),.6);box-shadow:0 0 0 4px rgba(var(--ring),.15);}
+    .hint{font:500 12px/1.4 'Roboto',system-ui;color:var(--muted);}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:var(--chip);border-radius:999px;
+      padding:6px 10px;font-size:12px;border:1px solid var(--border);}
+    .chip .dot{width:8px;height:8px;border-radius:999px;background:var(--brand);
+      box-shadow:0 0 0 2px rgba(34,197,94,0.3);}
+    .divider{height:1px;background:var(--border);margin:10px 0;}
+    .grid{display:grid;gap:16px;padding:0 clamp(20px,3.5vw,28px) clamp(24px,3.5vw,28px);}
+    @media (min-width:820px){.grid{grid-template-columns:1fr 1fr;}}
+    .panel{border:1px solid var(--border);border-radius:14px;padding:16px;
+      background:linear-gradient(180deg,rgba(34,197,94,0.05),transparent 30%);}
+    .panel h2{margin:0 0 12px;font-size:16px;letter-spacing:.01em;}
+    table{width:100%;border-collapse:collapse;}
+    th,td{text-align:left;padding:12px 10px;border-bottom:1px dashed var(--border);font-size:14px;}
+    thead th{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);}
+    tbody tr:hover{background:rgba(34,197,94,0.06);}
+    .sp{font-weight:700;text-align:right;}.cp{text-align:right;}
+    .note{margin:12px 0 0;padding:10px 12px;background:var(--warn);border-left:4px solid var(--warn-border);
+      border-radius:8px;color:var(--text);font-size:13px;}
+    footer{text-align:center;padding:18px;color:var(--muted);font-size:12px;}
+    .kbd{font-family:ui-monospace,monospace;background:#0b122005;padding:2px 6px;border-radius:6px;border:1px solid var(--border);}
+    .profit-input{max-width:120px;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="header">
+        <div class="title">Coconut Oil Retail Price Calculator (LKR)</div>
+        <div class="subtitle"><span id="subtitle"></span></div>
+      </div>
+
+      <div class="controls">
+        <div class="field">
+          <label for="kg_cost">Cost price for 1 kg</label>
+          <div class="input-row">
+            <input type="number" id="kg_cost" value="860" min="1" step="1" inputmode="decimal" aria-describedby="kg-hint" />
+            <span class="chip" title="Rounded to nearest Rs. 5"><span class="dot"></span> Rounds to Rs. 5</span>
+          </div>
+          <div id="kg-hint" class="hint">Current kg cost is <span id="kg_hint_val">Rs. 860.00</span></div>
+        </div>
+
+        <div class="field">
+          <label>Technical constants</label>
+          <div class="note">
+            Density of oil = 0.92 g/mL ⇒ 1 kg ≈ <span id="ml_per_kg">1086.96</span> mL.
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="grid">
+        <section class="panel">
+          <h2>Shop units & fixed profits</h2>
+          <table>
+            <thead>
+              <tr><th>Unit</th><th>Volume (mL)</th><th>Fixed Profit (LKR)</th></tr>
+            </thead>
+            <tbody id="units_table"></tbody>
+          </table>
+          <div class="hint" style="margin-top:8px;">Tip: Edit profits and prices update instantly.</div>
+        </section>
+
+        <section class="panel">
+          <h2>Calculated selling prices</h2>
+          <table>
+            <thead>
+              <tr><th>Unit</th><th class="cp">Cost Price (CP)</th><th class="sp">Selling Price (SP)</th></tr>
+            </thead>
+            <tbody id="price_output"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <footer>Tip: change the kg cost and see prices update instantly. Press <span class="kbd">Tab</span> to move between controls.</footer>
+    </div>
+  </div>
+
+  <script>
+    const DENSITY = 0.92;
+    const ML_IN_1KG = 1000 / DENSITY;
+    const UNITS = [
+      { name: "Kālak (1/4 Bottle)", volume: 187.5, profit: 10.00 },
+      { name: "Half (1/2 Bottle)", volume: 375, profit: 20.00 },
+      { name: "Bottle", volume: 750, profit: 30.00 }
+    ];
+    const fmt = new Intl.NumberFormat('en-LK',{style:'currency',currency:'LKR',minimumFractionDigits:2});
+    function roundToNearestFive(price){return Math.ceil(price/5)*5;}
+    function renderUnitsTable(){
+      const tbody=document.getElementById('units_table');
+      tbody.innerHTML=UNITS.map((u,i)=>`
+        <tr>
+          <td>${u.name}</td>
+          <td>${u.volume.toLocaleString('en-LK')} mL</td>
+          <td><input type="number" class="profit-input" value="${u.profit}" min="0" step="1" data-index="${i}"/></td>
+        </tr>`).join('');
+      document.querySelectorAll('.profit-input').forEach(input=>{
+        input.addEventListener('input',e=>{
+          const index=Number(e.target.getAttribute('data-index'));
+          const val=parseFloat(e.target.value);
+          UNITS[index].profit=isFinite(val)&&val>=0?val:0;
+          calculatePrices();
+        });
+      });
+    }
+    function calculatePrices(){
+      const kgCost=parseFloat(document.getElementById('kg_cost').value);
+      const outputTable=document.getElementById('price_output');
+      const hint=document.getElementById('kg_hint_val');
+      hint.textContent=fmt.format(isFinite(kgCost)?kgCost:0);
+      if(!isFinite(kgCost)||kgCost<=0){outputTable.innerHTML='<tr><td colspan="3">Please enter a valid cost price.</td></tr>';return;}
+      const costPerML=kgCost/ML_IN_1KG;
+      const rows=UNITS.map(unit=>{
+        const cp=unit.volume*costPerML;
+        const spFinal=roundToNearestFive(cp+unit.profit);
+        return `<tr><td>${unit.name}</td><td class="cp">${fmt.format(cp)}</td><td class="sp">${fmt.format(spFinal)}</td></tr>`;
+      }).join('');
+      outputTable.innerHTML=rows;
+    }
+    document.getElementById('ml_per_kg').textContent=ML_IN_1KG.toFixed(2);
+    renderUnitsTable();calculatePrices();
+    document.getElementById('kg_cost').addEventListener('input',calculatePrices);
+
+    // === Typewriter Animation ===
+    const text = "Developed by Maduwantha S.";
+    const speed = 120;
+    const delay = 1500;
+    let i = 0;
+    let deleting = false;
+    function typeWriter() {
+      const subtitle = document.getElementById("subtitle");
+      if (!deleting) {
+        subtitle.textContent = text.substring(0, i + 1);
+        i++;
+        if (i === text.length) {
+          deleting = true;
+          setTimeout(typeWriter, delay);
+          return;
+        }
+      } else {
+        subtitle.textContent = text.substring(0, i - 1);
+        i--;
+        if (i === 0) {
+          deleting = false;
+        }
+      }
+      setTimeout(typeWriter, speed);
+    }
+    typeWriter();
+  </script>
+</body>
+</html>
